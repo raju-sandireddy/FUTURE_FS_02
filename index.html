@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadFlow CRM — Manage Your Leads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 3D Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Floating 3D Shapes -->
+  <div class="scene-3d" aria-hidden="true">
+    <div class="shape shape-cube">
+      <div class="cube">
+        <div class="face front"></div>
+        <div class="face back"></div>
+        <div class="face right"></div>
+        <div class="face left"></div>
+        <div class="face top"></div>
+        <div class="face bottom"></div>
+      </div>
+    </div>
+    <div class="shape shape-ring"></div>
+    <div class="shape shape-sphere"></div>
+  </div>
+
+  <div class="gradient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ========== LANDING VIEW ========== -->
+  <div id="landing-view" class="view active">
+    <nav class="navbar">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>
+        </div>
+        <span>LeadFlow</span>
+      </div>
+      <button class="btn btn-ghost" id="nav-login-btn">Admin Login</button>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="badge animate-in">Simple CRM for Modern Teams</div>
+        <h1 class="animate-in delay-1">
+          Turn Website Leads Into
+          <span class="gradient-text">Lasting Relationships</span>
+        </h1>
+        <p class="hero-desc animate-in delay-2">
+          Capture, track, and convert client leads from your contact forms —
+          all in one beautifully designed dashboard.
+        </p>
+        <div class="hero-actions animate-in delay-3">
+          <a href="#contact" class="btn btn-primary">Get Started</a>
+          <button class="btn btn-outline" id="hero-login-btn">View Dashboard</button>
+        </div>
+        <div class="hero-stats animate-in delay-4">
+          <div class="stat-pill"><strong>CRUD</strong> Operations</div>
+          <div class="stat-pill"><strong>Real-time</strong> Status Tracking</div>
+          <div class="stat-pill"><strong>Secure</strong> Admin Access</div>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-in delay-2">
+        <div class="dashboard-preview card-3d">
+          <div class="preview-header">
+            <div class="preview-dots"><span></span><span></span><span></span></div>
+            <span class="preview-title">Lead Dashboard</span>
+          </div>
+          <div class="preview-stats">
+            <div class="preview-stat"><span class="num">24</span><span class="lbl">Total Leads</span></div>
+            <div class="preview-stat accent"><span class="num">8</span><span class="lbl">New</span></div>
+            <div class="preview-stat"><span class="num">12</span><span class="lbl">Contacted</span></div>
+            <div class="preview-stat success"><span class="num">4</span><span class="lbl">Converted</span></div>
+          </div>
+          <div class="preview-rows">
+            <div class="preview-row"><span class="avatar">SC</span><span>Sarah Chen</span><span class="tag tag-new">New</span></div>
+            <div class="preview-row"><span class="avatar">MW</span><span>Marcus W.</span><span class="tag tag-contacted">Contacted</span></div>
+            <div class="preview-row"><span class="avatar">ER</span><span>Elena R.</span><span class="tag tag-converted">Converted</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2 class="section-title">Everything You Need</h2>
+      <div class="features-grid">
+        <div class="feature-card card-3d">
+          <div class="feature-icon">📋</div>
+          <h3>Lead Listing</h3>
+          <p>View all leads with name, email, source, and status in a clean dashboard.</p>
+        </div>
+        <div class="feature-card card-3d">
+          <div class="feature-icon">🔄</div>
+          <h3>Status Updates</h3>
+          <p>Move leads through New → Contacted → Converted with one click.</p>
+        </div>
+        <div class="feature-card card-3d">
+          <div class="feature-icon">📝</div>
+          <h3>Notes & Follow-ups</h3>
+          <p>Add timestamped notes and follow-up details for every lead.</p>
+        </div>
+        <div class="feature-card card-3d">
+          <div class="feature-icon">🔒</div>
+          <h3>Secure Admin</h3>
+          <p>Protected admin access keeps your CRM data safe and private.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-card card-3d">
+        <h2>Submit a Lead</h2>
+        <p>Simulate a website contact form submission</p>
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="contact-name">Full Name</label>
+            <input type="text" id="contact-name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email Address</label>
+            <input type="email" id="contact-email" placeholder="john@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-source">Source</label>
+            <select id="contact-source">
+              <option>Website Contact Form</option>
+              <option>Landing Page</option>
+              <option>Referral</option>
+              <option>Webinar Sign-up</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Submit Lead</button>
+        </form>
+        <div id="contact-success" class="success-msg hidden">
+          ✓ Lead submitted successfully! Check the admin dashboard.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>LeadFlow CRM — Built with HTML, CSS, JavaScript & Node.js</p>
+    </footer>
+  </div>
+
+  <!-- ========== LOGIN VIEW ========== -->
+  <div id="login-view" class="view">
+    <div class="login-container">
+      <button class="back-btn" id="login-back">← Back</button>
+      <div class="login-card card-3d">
+        <div class="login-header">
+          <div class="logo-icon large">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>
+          </div>
+          <h2>Admin Login</h2>
+          <p>Access your secure CRM dashboard</p>
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="admin" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password" />
+          </div>
+          <div id="login-error" class="error-msg hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+        <p class="login-hint">Demo: admin / admin123</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DASHBOARD VIEW ========== -->
+  <div id="dashboard-view" class="view">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>
+        </div>
+        <span>LeadFlow</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-filter="all">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          All Leads
+        </button>
+        <button class="nav-item" data-filter="New">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          New
+        </button>
+        <button class="nav-item" data-filter="Contacted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Contacted
+        </button>
+        <button class="nav-item" data-filter="Converted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Converted
+        </button>
+      </nav>
+      <button class="btn btn-ghost sidebar-logout" id="logout-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dash-header">
+        <div>
+          <h1>Lead Dashboard</h1>
+          <p id="dash-subtitle">Manage and track all your client leads</p>
+        </div>
+        <div class="header-user">
+          <span id="admin-name">Admin</span>
+          <div class="user-avatar">A</div>
+        </div>
+      </header>
+
+      <div class="stats-row">
+        <div class="stat-card card-3d" data-stat="total">
+          <div class="stat-icon total-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-total">0</span>
+            <span class="stat-label">Total Leads</span>
+          </div>
+        </div>
+        <div class="stat-card card-3d" data-stat="new">
+          <div class="stat-icon new-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-new">0</span>
+            <span class="stat-label">New</span>
+          </div>
+        </div>
+        <div class="stat-card card-3d" data-stat="contacted">
+          <div class="stat-icon contacted-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-contacted">0</span>
+            <span class="stat-label">Contacted</span>
+          </div>
+        </div>
+        <div class="stat-card card-3d" data-stat="converted">
+          <div class="stat-icon converted-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-converted">0</span>
+            <span class="stat-label">Converted</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="leads-panel card-3d">
+        <div class="panel-header">
+          <h2 id="panel-title">All Leads</h2>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-input" placeholder="Search leads..." />
+          </div>
+        </div>
+        <div class="leads-table-wrap">
+          <table class="leads-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leads-tbody"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon">📭</div>
+            <p>No leads found</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Notes Modal -->
+  <div id="notes-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content card-3d">
+      <div class="modal-header">
+        <h3 id="modal-lead-name">Lead Notes</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="lead-detail">
+          <span id="modal-lead-email"></span>
+          <span id="modal-lead-source" class="source-badge"></span>
+        </div>
+        <div class="notes-list" id="notes-list"></div>
+        <form id="note-form" class="note-form">
+          <textarea id="note-text" placeholder="Add a follow-up note..." rows="3" required></textarea>
+          <button type="submit" class="btn btn-primary">Add Note</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/three-scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
